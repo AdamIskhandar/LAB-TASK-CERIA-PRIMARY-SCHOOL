@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.controller.CrudController"
+            prefWidth="900" prefHeight="650"
+            style="-fx-background-color: #000080;">
+
+    <!-- ═══════════════════════════════════════════════════
+         TOP — Header Banner
+    ════════════════════════════════════════════════════ -->
+    <top>
+        <VBox style="-fx-background-color: #000080;
+                     -fx-padding: 16px 24px;">
+            <Label text="📚 Ceria Primary School Library"
+                   style="-fx-font-size: 22px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+            <Label text="Book Borrowing Management System"
+                   style="-fx-font-size: 13px;
+                          -fx-text-fill: rgba(255,255,255,0.85);"/>
+        </VBox>
+    </top>
+
+    <!-- ═══════════════════════════════════════════════════
+         CENTER — Tab Pane
+    ════════════════════════════════════════════════════ -->
+    <center>
+        <TabPane fx:id="tabPane"
+                 tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color: #F0F4FF;">
+
+            <!-- ─────────────────────────────────────────
+                 TAB 1 — Add Record
+            ───────────────────────────────────────── -->
+            <Tab text="➕  Add Record">
+                <ScrollPane fitToWidth="true"
+                            style="-fx-background-color: transparent;
+                                   -fx-background: transparent;">
+                    <VBox spacing="16" style="-fx-padding: 24px;">
+
+                        <!-- Form Card -->
+                        <VBox spacing="14"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 14px;
+                                     -fx-padding: 24px;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);">
+
+                            <!-- Card Title -->
+                            <Label text="📝 Student Borrow Information"
+                                   style="-fx-font-size: 15px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #4A5568;"/>
+
+                            <Separator/>
+
+                            <!-- Row 1 — Student Name + Student ID -->
+                            <HBox spacing="16">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Student Name *"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-font-weight: bold;
+                                                  -fx-text-fill: #4A5568;"/>
+                                    <TextField fx:id="txtStudentName"
+                                               promptText="e.g. Ahmad bin Ali"
+                                               style="-fx-background-radius: 8px;
+                                                      -fx-border-radius: 8px;
+                                                      -fx-border-color: #E2E8F0;
+                                                      -fx-border-width: 1.5px;
+                                                      -fx-padding: 8px 12px;
+                                                      -fx-font-size: 13px;"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Student ID *"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-font-weight: bold;
+                                                  -fx-text-fill: #4A5568;"/>
+                                    <TextField fx:id="txtStudentId"
+                                               promptText="e.g. SR2024001"
+                                               style="-fx-background-radius: 8px;
+                                                      -fx-border-radius: 8px;
+                                                      -fx-border-color: #E2E8F0;
+                                                      -fx-border-width: 1.5px;
+                                                      -fx-padding: 8px 12px;
+                                                      -fx-font-size: 13px;"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 2 — Book Title -->
+                            <VBox spacing="6">
+                                <Label text="Book Title *"
+                                       style="-fx-font-size: 13px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #4A5568;"/>
+                                <TextField fx:id="txtBookTitle"
+                                           promptText="e.g. Cerita Si Kancil yang Bijak"
+                                           style="-fx-background-radius: 8px;
+                                                  -fx-border-radius: 8px;
+                                                  -fx-border-color: #E2E8F0;
+                                                  -fx-border-width: 1.5px;
+                                                  -fx-padding: 8px 12px;
+                                                  -fx-font-size: 13px;"/>
+                            </VBox>
+
+                            <!-- Row 3 — Borrow Date + Return Date -->
+                            <HBox spacing="16">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Borrow Date *"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-font-weight: bold;
+                                                  -fx-text-fill: #4A5568;"/>
+                                    <DatePicker fx:id="dpBorrowDate"
+                                                promptText="Select borrow date"
+                                                maxWidth="Infinity"
+                                                style="-fx-background-radius: 8px;
+                                                       -fx-border-radius: 8px;
+                                                       -fx-border-color: #E2E8F0;
+                                                       -fx-border-width: 1.5px;
+                                                       -fx-font-size: 13px;"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Return Date *"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-font-weight: bold;
+                                                  -fx-text-fill: #4A5568;"/>
+                                    <DatePicker fx:id="dpReturnDate"
+                                                promptText="Select return date"
+                                                maxWidth="Infinity"
+                                                style="-fx-background-radius: 8px;
+                                                       -fx-border-radius: 8px;
+                                                       -fx-border-color: #E2E8F0;
+                                                       -fx-border-width: 1.5px;
+                                                       -fx-font-size: 13px;"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 4 — Fine Status + Fine Amount -->
+                            <HBox spacing="16">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Fine Status"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-font-weight: bold;
+                                                  -fx-text-fill: #4A5568;"/>
+                                    <ComboBox fx:id="cmbFineStatus"
+                                              promptText="Select fine status"
+                                              maxWidth="Infinity"
+                                              style="-fx-background-radius: 8px;
+                                                     -fx-border-radius: 8px;
+                                                     -fx-border-color: #E2E8F0;
+                                                     -fx-border-width: 1.5px;
+                                                     -fx-font-size: 13px;"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Fine Amount (RM)"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-font-weight: bold;
+                                                  -fx-text-fill: #4A5568;"/>
+                                    <TextField fx:id="txtFineAmount"
+                                               promptText="e.g. 0.00"
+                                               style="-fx-background-radius: 8px;
+                                                      -fx-border-radius: 8px;
+                                                      -fx-border-color: #E2E8F0;
+                                                      -fx-border-width: 1.5px;
+                                                      -fx-padding: 8px 12px;
+                                                      -fx-font-size: 13px;"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Message Label -->
+                            <Label fx:id="lblMessage"
+                                   text=""
+                                   wrapText="true"
+                                   style="-fx-font-size: 13px;
+                                          -fx-font-weight: bold;"/>
+
+                            <!-- Action Buttons -->
+                            <HBox spacing="12" alignment="CENTER_RIGHT">
+                                <Button fx:id="btnClear"
+                                        text="🗑️  Clear"
+                                        onAction="#handleClear"
+                                        style="-fx-background-color: #EDF2F7;
+                                               -fx-text-fill: #4A5568;
+                                               -fx-font-size: 13px;
+                                               -fx-font-weight: bold;
+                                               -fx-background-radius: 8px;
+                                               -fx-padding: 10px 20px;
+                                               -fx-cursor: hand;"/>
+                                <Button fx:id="btnAdd"
+                                        text="➕  Add Record"
+                                        onAction="#handleAdd"
+                                        style="-fx-background-color: linear-gradient(to right, #6C63FF, #8B5CF6);
+                                               -fx-text-fill: white;
+                                               -fx-font-size: 13px;
+                                               -fx-font-weight: bold;
+                                               -fx-background-radius: 8px;
+                                               -fx-padding: 10px 24px;
+                                               -fx-cursor: hand;"/>
+                            </HBox>
+
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ─────────────────────────────────────────
+                 TAB 2 — View / Edit / Delete Records
+            ───────────────────────────────────────── -->
+            <Tab text="📋  View Records">
+                <VBox spacing="12" style="-fx-padding: 20px;">
+
+                    <!-- Top Controls — Search + Buttons -->
+                    <HBox spacing="10" alignment="CENTER_LEFT"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12px;
+                                 -fx-padding: 14px 18px;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+
+                        <Label text="🔍"
+                               style="-fx-font-size: 16px;"/>
+                        <TextField fx:id="txtSearch"
+                                   promptText="Search by Student ID or Name..."
+                                   HBox.hgrow="ALWAYS"
+                                   style="-fx-background-radius: 8px;
+                                          -fx-border-radius: 8px;
+                                          -fx-border-color: #E2E8F0;
+                                          -fx-border-width: 1.5px;
+                                          -fx-padding: 8px 12px;
+                                          -fx-font-size: 13px;"/>
+                        <Button text="Search"
+                                onAction="#handleSearch"
+                                style="-fx-background-color: #6C63FF;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8px;
+                                       -fx-padding: 8px 18px;
+                                       -fx-cursor: hand;"/>
+                        <Button text="Show All"
+                                onAction="#handleReset"
+                                style="-fx-background-color: #EDF2F7;
+                                       -fx-text-fill: #4A5568;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8px;
+                                       -fx-padding: 8px 18px;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <!-- TableView Card -->
+                    <VBox VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12px;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+
+                        <TableView fx:id="tableView"
+                                   VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-width: 0;"
+                                   prefHeight="320">
+                            <columns>
+                                <TableColumn fx:id="colStudentName"
+                                             text="Student Name"
+                                             prefWidth="150"/>
+                                <TableColumn fx:id="colStudentId"
+                                             text="Student ID"
+                                             prefWidth="110"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colBookTitle"
+                                             text="Book Title"
+                                             prefWidth="180"/>
+                                <TableColumn fx:id="colBorrowDate"
+                                             text="Borrow Date"
+                                             prefWidth="110"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colReturnDate"
+                                             text="Return Date"
+                                             prefWidth="110"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colFineStatus"
+                                             text="Fine Status"
+                                             prefWidth="100"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colFineAmount"
+                                             text="Fine (RM)"
+                                             prefWidth="90"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colStatus"
+                                             text="Status"
+                                             prefWidth="90"
+                                             style="-fx-alignment: CENTER;"/>
+                            </columns>
+                            <placeholder>
+                                <VBox alignment="CENTER" spacing="10">
+                                    <Label text="📭"
+                                           style="-fx-font-size: 40px;"/>
+                                    <Label text="No records found"
+                                           style="-fx-font-size: 14px;
+                                                  -fx-text-fill: #A0AEC0;
+                                                  -fx-font-weight: bold;"/>
+                                    <Label text="Add a record from the Add Record tab"
+                                           style="-fx-font-size: 12px;
+                                                  -fx-text-fill: #CBD5E0;"/>
+                                </VBox>
+                            </placeholder>
+                        </TableView>
+
+                        <!-- Table Footer — record count -->
+                        <HBox style="-fx-padding: 10px 16px;
+                                     -fx-border-color: #E2E8F0 transparent transparent transparent;
+                                     -fx-border-width: 1px 0 0 0;"
+                              alignment="CENTER_LEFT">
+                            <Label fx:id="lblRecordCount"
+                                   text="Total: 0 records"
+                                   style="-fx-font-size: 12px;
+                                          -fx-text-fill: #718096;
+                                          -fx-font-weight: bold;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Edit / Delete / Reset All Buttons -->
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="⚠️  Reset All"
+                                onAction="#handleResetAll"
+                                style="-fx-background-color: #FFF5F5;
+                                       -fx-text-fill: #E53E3E;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8px;
+                                       -fx-padding: 9px 18px;
+                                       -fx-cursor: hand;"/>
+                        <Button text="🗑️  Delete"
+                                onAction="#handleDelete"
+                                style="-fx-background-color: #FED7D7;
+                                       -fx-text-fill: #C53030;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8px;
+                                       -fx-padding: 9px 18px;
+                                       -fx-cursor: hand;"/>
+                        <Button text="✏️  Edit Selected"
+                                onAction="#handleEditSelected"
+                                style="-fx-background-color: linear-gradient(to right, #6C63FF, #8B5CF6);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8px;
+                                       -fx-padding: 9px 20px;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+
+                </VBox>
+            </Tab>
+
+            <!-- ─────────────────────────────────────────
+                 TAB 3 — Search Records
+            ───────────────────────────────────────── -->
+            <Tab text="🔍  Search">
+                <VBox spacing="16" style="-fx-padding: 24px;">
+
+                    <!-- Search Card -->
+                    <VBox spacing="14"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 14px;
+                                 -fx-padding: 24px;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);">
+
+                        <Label text="🔍 Advanced Search"
+                               style="-fx-font-size: 15px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #4A5568;"/>
+                        <Separator/>
+
+                        <!-- Search Row 1 — Student Name + Student ID -->
+                        <HBox spacing="16">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Student Name"
+                                       style="-fx-font-size: 13px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #4A5568;"/>
+                                <TextField fx:id="txtSearchName"
+                                           promptText="Search by name..."
+                                           style="-fx-background-radius: 8px;
+                                                  -fx-border-radius: 8px;
+                                                  -fx-border-color: #E2E8F0;
+                                                  -fx-border-width: 1.5px;
+                                                  -fx-padding: 8px 12px;
+                                                  -fx-font-size: 13px;"/>
+                            </VBox>
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Student ID"
+                                       style="-fx-font-size: 13px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #4A5568;"/>
+                                <TextField fx:id="txtSearchId"
+                                           promptText="Search by ID..."
+                                           style="-fx-background-radius: 8px;
+                                                  -fx-border-radius: 8px;
+                                                  -fx-border-color: #E2E8F0;
+                                                  -fx-border-width: 1.5px;
+                                                  -fx-padding: 8px 12px;
+                                                  -fx-font-size: 13px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Search Row 2 — Fine Status + Borrow Date -->
+                        <HBox spacing="16">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Fine Status"
+                                       style="-fx-font-size: 13px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #4A5568;"/>
+                                <ComboBox fx:id="cmbSearchFineStatus"
+                                          promptText="Any status"
+                                          maxWidth="Infinity"
+                                          style="-fx-background-radius: 8px;
+                                                 -fx-border-radius: 8px;
+                                                 -fx-border-color: #E2E8F0;
+                                                 -fx-border-width: 1.5px;
+                                                 -fx-font-size: 13px;"/>
+                            </VBox>
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="Borrow Date"
+                                       style="-fx-font-size: 13px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #4A5568;"/>
+                                <DatePicker fx:id="dpSearchBorrowDate"
+                                            promptText="Filter by date"
+                                            maxWidth="Infinity"
+                                            style="-fx-background-radius: 8px;
+                                                   -fx-border-radius: 8px;
+                                                   -fx-border-color: #E2E8F0;
+                                                   -fx-border-width: 1.5px;
+                                                   -fx-font-size: 13px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Search Result Label -->
+                        <Label fx:id="lblSearchMessage"
+                               text=""
+                               style="-fx-font-size: 13px;
+                                      -fx-font-weight: bold;"/>
+
+                        <!-- Search Buttons -->
+                        <HBox spacing="12" alignment="CENTER_RIGHT">
+                            <Button text="Clear"
+                                    onAction="#handleClearSearch"
+                                    style="-fx-background-color: #EDF2F7;
+                                           -fx-text-fill: #4A5568;
+                                           -fx-font-size: 13px;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 8px;
+                                           -fx-padding: 10px 20px;
+                                           -fx-cursor: hand;"/>
+                            <Button text="🔍  Search"
+                                    onAction="#handleAdvancedSearch"
+                                    style="-fx-background-color: linear-gradient(to right, #6C63FF, #8B5CF6);
+                                           -fx-text-fill: white;
+                                           -fx-font-size: 13px;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 8px;
+                                           -fx-padding: 10px 24px;
+                                           -fx-cursor: hand;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Search Results Table -->
+                    <VBox VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12px;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+
+                        <HBox style="-fx-padding: 14px 18px 8px 18px;"
+                              alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Search Results"
+                                   style="-fx-font-size: 14px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #4A5568;"/>
+                            <Label fx:id="lblSearchCount"
+                                   text="(0 results)"
+                                   style="-fx-font-size: 13px;
+                                          -fx-text-fill: #A0AEC0;"/>
+                        </HBox>
+
+                        <TableView fx:id="searchResultTable"
+                                   VBox.vgrow="ALWAYS"
+                                   prefHeight="220"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-width: 0;">
+                            <columns>
+                                <TableColumn fx:id="srColStudentName"
+                                             text="Student Name"
+                                             prefWidth="150"/>
+                                <TableColumn fx:id="srColStudentId"
+                                             text="Student ID"
+                                             prefWidth="110"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="srColBookTitle"
+                                             text="Book Title"
+                                             prefWidth="180"/>
+                                <TableColumn fx:id="srColBorrowDate"
+                                             text="Borrow Date"
+                                             prefWidth="110"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="srColReturnDate"
+                                             text="Return Date"
+                                             prefWidth="110"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="srColFineStatus"
+                                             text="Fine Status"
+                                             prefWidth="100"
+                                             style="-fx-alignment: CENTER;"/>
+                            </columns>
+                            <placeholder>
+                                <VBox alignment="CENTER" spacing="10">
+                                    <Label text="🔍"
+                                           style="-fx-font-size: 36px;"/>
+                                    <Label text="Enter search criteria above"
+                                           style="-fx-font-size: 13px;
+                                                  -fx-text-fill: #A0AEC0;"/>
+                                </VBox>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- ═══════════════════════════════════════════════════
+         BOTTOM — Edit Form (hidden until row selected)
+    ════════════════════════════════════════════════════ -->
+    <bottom>
+        <VBox fx:id="editPane"
+              spacing="12"
+              visible="false"
+              managed="false"
+              style="-fx-background-color: white;
+                     -fx-padding: 16px 24px;
+                     -fx-border-color: #E2E8F0 transparent transparent transparent;
+                     -fx-border-width: 1px 0 0 0;">
+
+            <Label text="✏️ Edit Selected Record"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #6C63FF;"/>
+
+            <!-- Edit Row 1 -->
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Student Name"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtEditStudentName"
+                               style="-fx-background-radius: 7px;
+                                      -fx-border-radius: 7px;
+                                      -fx-border-color: #E2E8F0;
+                                      -fx-border-width: 1.5px;
+                                      -fx-padding: 7px 10px;
+                                      -fx-font-size: 12px;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Student ID"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtEditStudentId"
+                               style="-fx-background-radius: 7px;
+                                      -fx-border-radius: 7px;
+                                      -fx-border-color: #E2E8F0;
+                                      -fx-border-width: 1.5px;
+                                      -fx-padding: 7px 10px;
+                                      -fx-font-size: 12px;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Book Title"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtEditBookTitle"
+                               style="-fx-background-radius: 7px;
+                                      -fx-border-radius: 7px;
+                                      -fx-border-color: #E2E8F0;
+                                      -fx-border-width: 1.5px;
+                                      -fx-padding: 7px 10px;
+                                      -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Edit Row 2 -->
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Borrow Date"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <DatePicker fx:id="dpEditBorrowDate"
+                                maxWidth="Infinity"
+                                style="-fx-font-size: 12px;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Return Date"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <DatePicker fx:id="dpEditReturnDate"
+                                maxWidth="Infinity"
+                                style="-fx-font-size: 12px;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Fine Status"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <ComboBox fx:id="cmbEditFineStatus"
+                              maxWidth="Infinity"
+                              style="-fx-font-size: 12px;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Fine Amount (RM)"
+                           style="-fx-font-size: 12px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #4A5568;"/>
+                    <TextField fx:id="txtEditFineAmount"
+                               promptText="0.00"
+                               style="-fx-background-radius: 7px;
+                                      -fx-border-radius: 7px;
+                                      -fx-border-color: #E2E8F0;
+                                      -fx-border-width: 1.5px;
+                                      -fx-padding: 7px 10px;
+                                      -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Edit Action Buttons -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label fx:id="lblEditMessage"
+                       text=""
+                       HBox.hgrow="ALWAYS"
+                       style="-fx-font-size: 12px;
+                              -fx-font-weight: bold;"/>
+                <Button text="Cancel"
+                        onAction="#handleCancelEdit"
+                        style="-fx-background-color: #EDF2F7;
+                               -fx-text-fill: #4A5568;
+                               -fx-font-size: 12px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 7px;
+                               -fx-padding: 8px 16px;
+                               -fx-cursor: hand;"/>
+                <!-- <Button text="💾  Save Changes"
+                        onAction="#handleUpdate"
+                        style="-fx-background-color: linear-gradient(to right, #6C63FF, #8B5CF6);
+                               -fx-text-fill: white;
+                               -fx-font-size: 12px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 7px;
+                               -fx-padding: 8px 20px;
+                               -fx-cursor: hand;"/> -->
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

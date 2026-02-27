@@ -1,0 +1,7 @@
+com\example\controller\CrudController$2.class
+com\example\controller\CrudController$1.class
+com\example\model\BorrowRecord.class
+com\example\controller\CrudController.class
+com\example\dao\BorrowRecordDAO.class
+com\example\App.class
+com\example\util\DBUtil.class
